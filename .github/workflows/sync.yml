@@ -1,0 +1,55 @@
+name: Sync Formula from aran-cli Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to sync (e.g. v0.7.0; leave empty for latest release)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  sync-aran-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Resolve release tag & update Formula/aran-cli.rb
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          else
+            TAG="$(gh release view --repo aran-fs/aran-cli --json tagName --jq .tagName)"
+          fi
+          VER="${TAG#v}"
+          echo "Syncing aran-cli ${TAG} (version ${VER})"
+
+          TMP_DIR="$(mktemp -d)"
+          gh release download "$TAG" --repo aran-fs/aran-cli --pattern "SHA256SUMS.txt" --dir "$TMP_DIR"
+          curl -fsSL "https://raw.githubusercontent.com/aran-fs/aran-cli/main/homebrew/scripts/generate_formula.py" -o "$TMP_DIR/generate_formula.py"
+          python3 "$TMP_DIR/generate_formula.py" \
+            --version "$VER" \
+            --checksums "$TMP_DIR/SHA256SUMS.txt" \
+            --out Formula/aran-cli.rb
+
+          if git diff --quiet Formula/aran-cli.rb; then
+            echo "Formula/aran-cli.rb is already up to date (${VER})."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/aran-cli.rb
+          git commit -m "chore(aran-cli): update formula to v${VER}"
+          git push origin HEAD:main
