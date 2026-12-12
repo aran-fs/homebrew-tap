@@ -1,30 +1,30 @@
 class AranCli < Formula
   desc "Local cache client for Aran MetaServer (WebDAV, SMB2, NFSv3, P2P, tray)"
   homepage "https://aran.ivjn.us"
-  version "0.7.1"
+  version "0.7.2"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/aran-fs/aran-cli/releases/download/v0.7.1/aran-client-darwin-arm64", using: :nounzip
-      sha256 "3e531afe7460b3eb568f6e862bab6b1b0f41b6066d3fc5dc2507004ad43952ff"
+      url "https://github.com/aran-fs/aran-cli/releases/download/v0.7.2/aran-client-darwin-arm64", using: :nounzip
+      sha256 "ff3a14a26ea0c156cf0c0403d3dbcb405458326dd2856aa661c533bc5c92a388"
     end
 
     on_intel do
-      url "https://github.com/aran-fs/aran-cli/releases/download/v0.7.1/aran-client-darwin-amd64", using: :nounzip
-      sha256 "60b50eafd3b498820a95b07a1e67f46252e6959944e5355ed747cfab2b6bbf88"
+      url "https://github.com/aran-fs/aran-cli/releases/download/v0.7.2/aran-client-darwin-amd64", using: :nounzip
+      sha256 "c30f01ee36c49a4f04f6b6bdb097c6bbc15cc7496f080f583761929253d74014"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/aran-fs/aran-cli/releases/download/v0.7.1/aran-client-linux-arm64", using: :nounzip
-      sha256 "0e75fe64003cf31cbfebf5c9b1b81fb6f8a115b3f9f670fde512a2ff5155aae1"
+      url "https://github.com/aran-fs/aran-cli/releases/download/v0.7.2/aran-client-linux-arm64", using: :nounzip
+      sha256 "12aa0074329731df58e2b76114fcccb3f960fc1536532eec80d81f7c5dfa5317"
     end
 
     on_intel do
-      url "https://github.com/aran-fs/aran-cli/releases/download/v0.7.1/aran-client-linux-amd64", using: :nounzip
-      sha256 "827de01493907687f3dbd3fd6f9c73a1a6c09ae4809de4955d87a8d743b0a173"
+      url "https://github.com/aran-fs/aran-cli/releases/download/v0.7.2/aran-client-linux-amd64", using: :nounzip
+      sha256 "84bd801b5e19920fd8e573bdf15ddb0e33f33e85b439b9b383cbdbac34d8b58c"
     end
   end
 
